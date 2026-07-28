@@ -1,34 +1,30 @@
 # Brand Agency
 
-**A platform-neutral Agent Skill for running a large, evidence-backed brand identity engagement through ten research workstreams, iterative debate, and seven implementation-ready deliverables.**
+**An Agent Skill for running a large, evidence-backed brand identity engagement through ten research workstreams, iterative debate, and seven implementation-ready deliverables.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Validate](https://github.com/simone-sestili/brand-agency-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/simone-sestili/brand-agency-skill/actions/workflows/validate.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/simone-sestili/brand-agency-skill)](https://github.com/simone-sestili/brand-agency-skill/releases)
 [![Agent Skill](https://img.shields.io/badge/spec-SKILL.md-6e56cf.svg)](skills/brand-agency/SKILL.md)
 
-> [!WARNING]
-> **This is intentionally a high-token, high-effort skill for major engagements.** Its required minimums alone are ten research reports of at least 4,000 words and seven final deliverables of at least 7,000 words: more than 89,000 words before debate transcripts, citations, revisions, and the final index. A complete run can exceed 100,000 output tokens, require multiple context windows or turns, and incur substantial model, research, and tool costs. Confirm that the project warrants this scale before running the full workflow.
-
 ## What it does
 
-Most one-pass branding prompts jump from a short brief to a logo idea, a palette, and generic voice advice. Brand Agency separates the work into auditable phases:
+Most one-pass branding prompts jump from a short brief to a logo idea, a palette, and generic voice advice. Brand Agency separates the work into auditable phases, driven entirely by the installed, read-only skill package shown above:
 
-```mermaid
-flowchart TD
-    A["Client evidence and 10-question interview"] --> B["Client brief and engagement plan"]
-    B --> C1["Batch A · Teams 01-04<br/>Context · stakeholders · organization · culture"]
-    C1 --> C2["Batch B · Teams 05-07<br/>Verbal · visual · experience"]
-    C2 --> C3["Batch C · Teams 08-10<br/>Communications · activation · governance"]
-    C3 --> D1["Debate Round 1<br/>Conflict map"]
-    D1 --> D2["Debate Round 2<br/>Resolution"]
-    D2 --> D3["Debate Round 3<br/>Red team"]
-    D3 --> E{"Critical issues resolved?"}
-    E -- No --> D4["Targeted resolution round"]
-    D4 --> E
-    E -- Yes --> F["Decision register"]
-    F --> G["7 final deliverables and index"]
-```
+- **`SKILL.md`** routes each phase to the reference file it needs.
+- **A bundled iteration engine** (`references/beast-mode-ultra.md`, internally named Beast Mode Ultra) applies multi-approach, adversarial, iterative execution — with live web research when the host agent has it — to every substantial role: research, debate, and the final deliverables, not just one step.
+- **Ten research workstreams run in three dependency batches (A → B → C)**; within a batch, every team's agent runs at the same time via specialist subagents when the host supports them, so up to 10 agents can be working in parallel at once.
+- **The debate loop genuinely iterates**: Round 1 conflict map → Round 2 resolution → Round 3 red team is the minimum, and the convergence gate keeps sending the process back through an extra targeted round for as long as a critical issue remains unresolved — not a fixed three passes.
+- **`<branding-root>/` is the engagement's final output**, not a scratch folder: every context, research, debate, and deliverable file the engagement produces is written there, kept separate from the read-only skill package.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.png">
+    <img alt="Brand Agency architecture and workflow: the read-only skill package (SKILL.md, an iteration engine that runs adversarial multi-pass execution with web search in every phase, references/, adapters/evals) drives a live engagement — onboarding, Research x10 running 10 agents at once across batches A-B-C, then a debate loop (Round 1-2, Red Team Round 3, a Resolved? gate) whose bold pink loop arrows send the process back into Re-Debate for as long as issues stay unresolved, before a final <branding-root>/ output." src="docs/assets/architecture-light.png" width="820">
+  </picture>
+</p>
+<p align="center"><sub>Static overview of the skill package and the engagement it drives · open <a href="docs/architecture.html">docs/architecture.html</a> locally for the interactive version (pan/zoom, theme toggle, guided views).</sub></p>
 
 The workflow:
 
@@ -38,6 +34,35 @@ The workflow:
 4. Runs at least three debate rounds and additional targeted rounds until critical decisions converge or require client authority.
 5. Produces seven final deliverables of at least 7,000 words each.
 6. Records evidence, alternatives, dissent, risks, owners, and validation requirements.
+
+> [!WARNING]
+> **This is intentionally a high-token, high-effort skill for major engagements.** Its required minimums alone are ten research reports of at least 4,000 words and seven final deliverables of at least 7,000 words: more than 89,000 words before debate transcripts, citations, revisions, and the final index. A complete run can exceed 100,000 output tokens, require multiple context windows or turns, and incur substantial model, research, and tool costs. Confirm that the project warrants this scale before running the full workflow.
+
+## Install
+
+```bash
+npx skills add simone-sestili/brand-agency-skill --skill brand-agency
+```
+
+Alternatively, copy `skills/brand-agency` into the skill directory recognized by your agent and follow that host's skill-discovery instructions.
+
+## Use
+
+Describe the large engagement in ordinary language:
+
+> We need a complete rebrand for a mature organization operating across physical locations, services, publications, digital touchpoints, and several stakeholder groups. Preserve valuable existing equity and create an implementation and governance plan.
+
+For an underspecified request, the skill gathers the missing context before research.
+
+## Validation
+
+Run:
+
+```bash
+npm run validate
+```
+
+The validator checks skill structure, referenced files, eval JSON, canonical paths, forbidden platform-specific dependencies, non-English residue markers, mojibake, and common sensitive-data patterns.
 
 ## Designed for many kinds of entities
 
@@ -75,7 +100,7 @@ branding-<project-slug>/     # preferred when the project has a stable name
 |-- context/
 |-- research/
 |-- debate/
-`-- deliverables/
+|-- deliverables/
 ```
 
 If no usable project name exists, the fallback root is `branding/`. The skill selects the root once, records it in the engagement plan, and uses it consistently. For example, a project named "North Harbor" writes to `branding-north-harbor/`.
@@ -88,7 +113,7 @@ Detailed filenames are defined in [`SKILL.md`](skills/brand-agency/SKILL.md). Ou
 skills/brand-agency/
 |-- SKILL.md
 |-- agents/
-|   `-- openai.yaml
+|   |-- openai.yaml
 |-- references/
 |   |-- methodology.md
 |   |-- agent-operating-guidelines.md
@@ -96,11 +121,11 @@ skills/brand-agency/
 |   |-- client-interview.md
 |   |-- team-prompts.md
 |   |-- debate-protocol.md
-|   `-- document-templates.md
+|   |-- document-templates.md
 |-- assets/
-|   `-- brand-questionnaire-template.md
-`-- evals/
-    `-- evals.json
+|   |-- brand-questionnaire-template.md
+|-- evals/
+    |-- evals.json
 ```
 
 ## Quality floors
@@ -121,32 +146,6 @@ Final deliverables:
 - no unfilled placeholders.
 
 Length is a floor, not a substitute for relevance or evidence.
-
-## Install
-
-```bash
-npx skills add simone-sestili/brand-agency-skill --skill brand-agency
-```
-
-Alternatively, copy `skills/brand-agency` into the skill directory recognized by your agent and follow that host's skill-discovery instructions.
-
-## Use
-
-Describe the large engagement in ordinary language:
-
-> We need a complete rebrand for a mature organization operating across physical locations, services, publications, digital touchpoints, and several stakeholder groups. Preserve valuable existing equity and create an implementation and governance plan.
-
-For an underspecified request, the skill gathers the missing context before research.
-
-## Validation
-
-Run:
-
-```bash
-npm run validate
-```
-
-The validator checks skill structure, referenced files, eval JSON, canonical paths, forbidden platform-specific dependencies, non-English residue markers, mojibake, and common sensitive-data patterns.
 
 ## Versioning and releases
 
