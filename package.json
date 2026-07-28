@@ -1,0 +1,15 @@
+{
+  "name": "brand-agency-skill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent Skills for running a complete, research-backed brand identity process.",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-skill.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/simone-sestili/brand-agency-skill.git"
+  },
+  "license": "MIT"
+}
