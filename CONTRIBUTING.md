@@ -1,32 +1,55 @@
 # Contributing
 
-This repository holds a single Agent Skill: [`skills/brand-agency`](skills/brand-agency). Contributions of any size are welcome — corrections to a template, a new companion skill, a sharper client-interview question, an extra eval case.
+This repository contains the public `brand-agency` Agent Skill. Contributions that improve evidence quality, sector neutrality, platform portability, accessibility, localization, or evaluation coverage are welcome.
 
-## Before you open a PR
+## Before opening a pull request
 
-1. Run the structural validator: `npm run validate`. It checks that `SKILL.md` has the required frontmatter and that every file it references (`references/...`, `assets/...`) actually exists.
-2. If you change the workflow itself (phases, teams, quality bars), update `references/methodology.md` and `evals/evals.json` together — the eval prompts and rubric should keep matching the process described in the skill.
-3. If a useful companion skill exists (in [marketingskills](https://github.com/coreyhaines31/marketingskills) or elsewhere), add it to the tiered table in `SKILL.md` (Step 1) so agents know it exists and how to install it — don't vendor a copy of it into this repo.
+1. Run `npm run validate`.
+2. Keep the entire repository in English.
+3. Use project-relative POSIX-style paths under `branding-<project-slug>/`, or the `branding/` fallback when no usable project name exists. Never place generated artifacts in `skills/brand-agency/`.
+4. Do not require a named coding agent, custom agent, tool, plugin, model, operating system, or personal directory.
+5. Do not add client data, real confidential projects, credentials, personal paths, or generated engagement artifacts.
+6. Keep research reports at a minimum of 4,000 words and final deliverables at a minimum of 7,000 words.
+7. Update `evals/evals.json` whenever workflow behavior changes.
+8. Add or update an eval when fixing a generalization or portability defect.
 
-## Where things live
+## File map
 
-| Change you want to make | File to edit |
+| Change | File |
 |---|---|
-| What triggers the skill, the phase overview | `skills/brand-agency/SKILL.md` |
-| The rationale behind the process design | `skills/brand-agency/references/methodology.md` |
-| The client-interview question set | `skills/brand-agency/references/client-interview.md` |
-| How a research team is briefed | `skills/brand-agency/references/team-prompts.md` |
-| The cross-team debate rules | `skills/brand-agency/references/debate-protocol.md` |
-| The structure of a final deliverable | `skills/brand-agency/references/document-templates.md` |
-| The tiered companion-skills list (install commands, not copies) | `skills/brand-agency/SKILL.md` (Step 1) |
-| Test prompts and pass/fail criteria | `skills/brand-agency/evals/evals.json` |
+| Triggering, phase flow, canonical paths, quality gates | `skills/brand-agency/SKILL.md` |
+| Engagement design and evidence model | `skills/brand-agency/references/methodology.md` |
+| Host capability detection and fallbacks | `skills/brand-agency/references/agent-operating-guidelines.md` |
+| High-intensity iterative execution protocol | `skills/brand-agency/references/beast-mode-ultra.md` |
+| Client context questions | `skills/brand-agency/references/client-interview.md` |
+| Ten research workstreams | `skills/brand-agency/references/team-prompts.md` |
+| Debate rounds and convergence | `skills/brand-agency/references/debate-protocol.md` |
+| Seven final deliverables | `skills/brand-agency/references/document-templates.md` |
+| Asynchronous questionnaire | `skills/brand-agency/assets/brand-questionnaire-template.md` |
+| Behavioral scenarios and scoring | `skills/brand-agency/evals/evals.json` |
+| Public presentation and resource warning | `README.md` |
+| Automated checks | `scripts/validate-skill.mjs` |
 
-## Style
+## Writing rules
 
-- Keep instructions imperative and unambiguous — this file is read by an agent, not a person, so prefer explicit steps over prose that assumes judgment calls.
-- Every new reference file must be linked from `SKILL.md`'s "Step 0" table, otherwise it will never get read.
-- Don't add a new phase or team without also adding at least one eval case that exercises it.
+- Write instructions in clear imperative language.
+- Prefer capability descriptions over product-specific tool names.
+- Use neutral terms until the client context establishes a more precise relationship.
+- Mark examples as examples and keep them sector-diverse.
+- Never present simulated debate, personas, or role-play as primary research.
+- Preserve Beast Mode Ultra's multi-approach exploration, adversarial analysis, iterative refinement, and completion validation while keeping it subordinate to host policies and permissions.
+- Avoid fixed dates, currencies, markets, channels, technologies, or organization stages.
+- Keep references directly discoverable from `SKILL.md`.
+- Add a contents list to reference files longer than 100 lines.
+- Record evidence limits and decisions instead of requesting private chain-of-thought.
 
 ## Reporting an issue
 
-Open a GitHub issue describing the prompt you used and the behavior you observed vs. expected — that's exactly the shape of an entry in `evals.json`, so a good bug report often doubles as a ready-made eval.
+Include:
+
+- the user prompt or scenario;
+- the relevant host capabilities;
+- expected behavior;
+- observed behavior;
+- any generated artifact that demonstrates the problem;
+- whether the issue concerns generalization, evidence, portability, paths, debate convergence, or output consistency.

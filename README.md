@@ -1,110 +1,155 @@
 # Brand Agency
 
-**An Agent Skill that runs a full branding agency's process — 10 specialist teams, a structured debate, and 7 production-ready deliverables — from a single prompt.**
+**A platform-neutral Agent Skill for running a large, evidence-backed brand identity engagement through ten research workstreams, iterative debate, and seven implementation-ready deliverables.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Validate](https://github.com/simone-sestili/brand-agency-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/simone-sestili/brand-agency-skill/actions/workflows/validate.yml)
 [![Agent Skill](https://img.shields.io/badge/spec-SKILL.md-6e56cf.svg)](skills/brand-agency/SKILL.md)
 
----
+> [!WARNING]
+> **This is intentionally a high-token, high-effort skill for major engagements.** Its required minimums alone are ten research reports of at least 4,000 words and seven final deliverables of at least 7,000 words: more than 89,000 words before debate transcripts, citations, revisions, and the final index. A complete run can exceed 100,000 output tokens, require multiple context windows or turns, and incur substantial model, research, and tool costs. Confirm that the project warrants this scale before running the full workflow.
 
-## The problem this solves
+## What it does
 
-Ask an LLM for "a brand identity for my project" and you get a plausible-sounding logo concept, three color hex codes, and a paragraph of tone-of-voice advice — all produced in one pass, with no research, no cross-checking, and no way to tell *why* any of it was chosen.
-
-**Brand Agency** is an [Agent Skill](https://code.claude.com/docs/en/skills) that instead structures that work the way a real agency would: independent specialists research in parallel, their conflicting recommendations get argued out and voted on in the open, and only then does the studio ship final deliverables — each one traceable back to a specific decision. Every intermediate artifact is written to disk, so the process survives long context windows and leaves a paper trail a client (or a reviewer) can actually audit.
-
-## How it works
+Most one-pass branding prompts jump from a short brief to a logo idea, a palette, and generic voice advice. Brand Agency separates the work into auditable phases:
 
 ```mermaid
 flowchart TD
-    A["Client interview\n10 strategic questions"] --> B["product-marketing-context.md"]
-    B --> C1["Batch A · parallel\nTeam 01 Market & Competitive Intel\nTeam 02 Target Audience & UX\nTeam 03 Brand Strategy & Positioning"]
-    C1 --> C2["Batch B · parallel\nTeam 04 Logo Strategy\nTeam 05 Visual Identity System\nTeam 06 Tone of Voice & Copy"]
-    C2 --> C3["Batch C · parallel\nTeam 07 Digital Marketing\nTeam 08 Social Media\nTeam 09 Product Marketing & UX\nTeam 10 Launch Strategy & GTM"]
-    C3 --> D["Cross-team debate\n20+ critique/response exchanges\nvoted 1-10 by 10 experts"]
-    D --> E["7 final documents\nstrategy · logo · visual system\ntone of voice · UI kit · social kit · launch plan"]
+    A["Client evidence and 10-question interview"] --> B["Client brief and engagement plan"]
+    B --> C1["Batch A · Teams 01-04<br/>Context · stakeholders · organization · culture"]
+    C1 --> C2["Batch B · Teams 05-07<br/>Verbal · visual · experience"]
+    C2 --> C3["Batch C · Teams 08-10<br/>Communications · activation · governance"]
+    C3 --> D1["Debate Round 1<br/>Conflict map"]
+    D1 --> D2["Debate Round 2<br/>Resolution"]
+    D2 --> D3["Debate Round 3<br/>Red team"]
+    D3 --> E{"Critical issues resolved?"}
+    E -- No --> D4["Targeted resolution round"]
+    D4 --> E
+    E -- Yes --> F["Decision register"]
+    F --> G["7 final deliverables and index"]
 ```
 
-1. **Client interview** — 10 structured questions (archetype, references, anti-references, color instinct, priority deliverables…) captured into `product-marketing-context.md` before any research starts. Vague prompts like *"brand for my app"* trigger the interview instead of a guess.
-2. **10 research teams, 3 dependency-ordered batches** — each team works independently, cites its sources, and writes a ≥4,000-word report to `branding/research/`. Later batches read earlier reports, so visual and marketing teams build on validated strategy rather than re-deriving it.
-3. **Structured debate** — a dedicated pass reads all 10 reports and simulates the 10 team leads arguing: every contested call (palette, archetype, pricing model…) gets at least two rounds of critique and a recorded vote. Output is a single `debate-round-1.md` — the source of truth every final document must cite.
-4. **7 final deliverables** — brand strategy & manifesto, logo rationale, visual identity system (with real CSS tokens), tone-of-voice guide, a UI kit, a social media kit, and a launch strategy/pitch deck. Each is ≥7,000 words of production-ready content — real hex codes, real copy, real campaign briefs, not placeholders.
+The workflow:
 
-Every step is written to a file rather than kept in the model's context, which is both a context-management trick and the mechanism that makes the process auditable: nothing in the final documents is invented on the spot, everything traces back to a research finding or a debate vote.
+1. Normalizes the brief without assuming a sector, business model, stage, geography, currency, or channel.
+2. Activates the built-in Beast Mode Ultra protocol for maximum-depth, multi-approach, adversarial, and iterative execution.
+3. Runs ten research workstreams with at least 4,000 words per report.
+4. Runs at least three debate rounds and additional targeted rounds until critical decisions converge or require client authority.
+5. Produces seven final deliverables of at least 7,000 words each.
+6. Records evidence, alternatives, dissent, risks, owners, and validation requirements.
 
-## What's actually in the repo
+## Designed for many kinds of entities
 
+The skill can adapt to:
+
+- products and services;
+- startups, growth companies, mature organizations, mergers, and portfolio changes;
+- manufacturers and physical product portfolios;
+- nonprofits, public bodies, institutions, and membership organizations;
+- places, events, venues, cultural projects, and educational initiatives;
+- personal brands and expert-led organizations;
+- digital, physical, spatial, service, editorial, packaging, environmental, internal, and hybrid experiences.
+
+It uses relationship-neutral concepts such as audiences and stakeholders instead of forcing every project into a customer, conversion, pricing, launch, or venture-funding model.
+
+## Agent and platform compatibility
+
+The skill does not require a separately installed custom agent, a specific coding agent, or named tools. Beast Mode Ultra is bundled as a reference and loaded as an inline operating protocol by the active agent or each specialist worker.
+
+- With specialist workers or subagents, independent workstreams can run in parallel within host limits.
+- Without specialist workers, the primary agent runs the same workstreams sequentially.
+- With a structured question tool, the interview can use it.
+- Without one, the agent asks the questions in chat.
+- With web access, reports use current external evidence.
+- Without web access, reports use supplied materials and disclose evidence gaps.
+
+The procedure is designed for Codex, Claude Code, Cursor, Copilot-style environments, OpenCode, and other tools that support the Agent Skills convention, subject to each host's capabilities and policies.
+
+## Canonical output structure
+
+All generated project artifacts use project-relative, POSIX-style paths:
+
+```text
+branding-<project-slug>/     # preferred when the project has a stable name
+|-- context/
+|-- research/
+|-- debate/
+`-- deliverables/
 ```
+
+If no usable project name exists, the fallback root is `branding/`. The skill selects the root once, records it in the engagement plan, and uses it consistently. For example, a project named "North Harbor" writes to `branding-north-harbor/`.
+
+Detailed filenames are defined in [`SKILL.md`](skills/brand-agency/SKILL.md). Output directories are created at the active project workspace root. The installed `skills/brand-agency/` directory remains read-only and contains instructions and reusable resources only.
+
+## Repository structure
+
+```text
 skills/brand-agency/
-├── SKILL.md                          # entry point: triggers, phases, quality bars
-├── references/
-│   ├── methodology.md                # why the process is shaped this way
-│   ├── client-interview.md           # the 10-question framework
-│   ├── team-prompts.md               # briefing template for each research team
-│   ├── debate-protocol.md            # exchange/voting rules for Phase 2
-│   ├── document-templates.md         # exact structure of each final deliverable
-│   └── beast-mode-ultra.md           # subagent operating directives
-├── assets/
-│   └── brand-questionnaire-template.md
-└── evals/
-    └── evals.json                    # 5 scenarios + weighted scoring rubric
+|-- SKILL.md
+|-- agents/
+|   `-- openai.yaml
+|-- references/
+|   |-- methodology.md
+|   |-- agent-operating-guidelines.md
+|   |-- beast-mode-ultra.md
+|   |-- client-interview.md
+|   |-- team-prompts.md
+|   |-- debate-protocol.md
+|   `-- document-templates.md
+|-- assets/
+|   `-- brand-questionnaire-template.md
+`-- evals/
+    `-- evals.json
 ```
 
-### Companion skills, installed on demand
+## Quality floors
 
-The workflow leans on more focused skills for individual deliverables (paid ads, CRO, launch strategy, pricing…). Rather than vendoring copies of them, it checks whether they're installed and, if not, tells the user how to add them — so the skill works standalone but improves automatically alongside a richer skill ecosystem, without ever shipping stale duplicates.
+Research reports:
 
-| Tier | Skills |
-|---|---|
-| Critical | `product-marketing-context`, `launch-strategy`, `paid-ads`, `social-content`, `ad-creative`, `content-strategy` |
-| Important | `page-cro`, `onboarding-cro`, `signup-flow-cro`, `pricing-strategy`, `referral-program` |
-| Useful | `lead-magnets`, `free-tool-strategy`, `paywall-upgrade-cro`, `popup-cro`, `marketing-psychology` |
+- at least 4,000 words each;
+- explicit separation of facts, evidence, interpretations, recommendations, assumptions, and unknowns;
+- current citations with access dates when research tools are available;
+- ten strategic insights and debate implications.
 
-All of the above come from [marketingskills](https://github.com/coreyhaines31/marketingskills) by [Corey Haines](https://corey.co) — an independent, MIT-licensed skill collection, not affiliated with this project. Install the ones you need the same way you installed this skill:
+Final deliverables:
 
-```bash
-npx skills add coreyhaines31/marketingskills --skill paid-ads content-strategy page-cro
-# or the whole collection as a Claude Code plugin:
-/plugin marketplace add coreyhaines31/marketingskills
-/plugin install marketing-skills
-```
+- at least 7,000 words each;
+- implementation-ready detail appropriate to the actual media;
+- traceability to research and the decision register;
+- consistent rules across strategy, verbal, visual, experience, activation, and governance;
+- no unfilled placeholders.
 
-### Built-in evals
-
-`evals/evals.json` defines 5 test prompts — a direct request, a vague one-liner, an Italian-language brief (the process matches the client's operating language), a B2B/SaaS case, and a rebrand with existing constrained assets — each with `must_include` / `must_not_include` behavioral assertions and a 5-dimension weighted rubric (interview quality, context capture, research coverage, debate quality, final-document completeness). It's the same shape as a bug report, which is why [CONTRIBUTING.md](CONTRIBUTING.md) asks new issues to be filed that way.
+Length is a floor, not a substitute for relevance or evidence.
 
 ## Install
-
-```bash
-npx skills add simone-sestili/brand-agency-skill
-```
-
-This pulls `skills/brand-agency` into your agent's skills directory (Claude Code, Cursor, Codex CLI, OpenCode, or any tool built on the [Agent Skills](https://code.claude.com/docs/en/skills) convention). To target just this skill explicitly in a multi-skill install:
 
 ```bash
 npx skills add simone-sestili/brand-agency-skill --skill brand-agency
 ```
 
-## Use it
+Alternatively, copy `skills/brand-agency` into the skill directory recognized by your agent and follow that host's skill-discovery instructions.
 
-Once installed, just describe what you need — no special syntax:
+## Use
 
-> I need a complete brand identity for my fintech app "Presto" — it helps Italian freelancers get paid faster. We're pre-launch, no visual identity yet.
+Describe the large engagement in ordinary language:
 
-The skill triggers on requests for a *brand identity*, *visual identity*, *brand strategy*, *design system*, or *full brand package* — including underspecified ones like *"brand my product"*, where it runs the interview instead of guessing.
+> We need a complete rebrand for a mature organization operating across physical locations, services, publications, digital touchpoints, and several stakeholder groups. Preserve valuable existing equity and create an implementation and governance plan.
 
-## Design decisions worth calling out
+For an underspecified request, the skill gathers the missing context before research.
 
-- **Disk over context window.** Every research report, the full debate transcript, and every final document is a file, not a chat turn — the process scales to a 10-team, multi-week-equivalent workload without ever needing all of it in memory at once.
-- **Debate before synthesis.** Contradictions between specialists (which *will* happen — a color team and a strategy team won't always agree) are resolved through recorded argument and vote, not silently overwritten by whichever team ran last.
-- **Explicit quality gates, not vibes.** Word-count minimums, a mandatory "10 Strategic Insights" section per report, and a "does every decision cite its debate vote" checklist in `methodology.md` turn "make it good" into something checkable.
-- **Degrade gracefully, don't fail.** Missing a companion skill doesn't stop the process — it just narrows that section to general knowledge while nudging the user toward the one-line install command for the specialist skill.
-- **Tested like software, not just prompted.** The eval suite exists specifically to catch regressions like "skipped the interview" or "only wrote 2 of 10 research reports" before they ship.
+## Validation
+
+Run:
+
+```bash
+npm run validate
+```
+
+The validator checks skill structure, referenced files, eval JSON, canonical paths, forbidden platform-specific dependencies, non-English residue markers, mojibake, and common sensitive-data patterns.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Short version: `npm run validate` checks that `SKILL.md`'s frontmatter and file references are intact before you open a PR.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

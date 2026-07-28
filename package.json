@@ -2,7 +2,7 @@
   "name": "brand-agency-skill",
   "version": "1.0.0",
   "private": true,
-  "description": "Agent Skills for running a complete, research-backed brand identity process.",
+  "description": "A platform-neutral Agent Skill for large, evidence-backed brand identity engagements.",
   "type": "module",
   "scripts": {
     "validate": "node scripts/validate-skill.mjs"
