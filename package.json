@@ -4,8 +4,13 @@
   "private": true,
   "description": "A platform-neutral Agent Skill for large, evidence-backed brand identity engagements.",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "validate": "node scripts/validate-skill.mjs"
+    "validate:skill": "node scripts/validate-skill.mjs",
+    "check:version": "node scripts/check-version-sync.mjs",
+    "validate": "npm run validate:skill && npm run check:version"
   },
   "repository": {
     "type": "git",

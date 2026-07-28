@@ -300,6 +300,61 @@ function checkSkillPortability(skillDir, files, label) {
   }
 }
 
+function checkReleaseAutomation() {
+  const requiredFiles = [
+    ".release-please-manifest.json",
+    "release-please-config.json",
+    ".github/workflows/validate.yml",
+    ".github/workflows/release.yml",
+    ".github/dependabot.yml",
+    "scripts/check-version-sync.mjs"
+  ];
+  for (const relativePath of requiredFiles) {
+    if (!existsSync(join(rootDir, relativePath))) {
+      errors.push(`Release automation is missing "${relativePath}"`);
+    }
+  }
+
+  const configPath = join(rootDir, "release-please-config.json");
+  if (existsSync(configPath)) {
+    try {
+      const config = JSON.parse(readUtf8(configPath, "release-please-config.json"));
+      const rootPackage = config.packages?.["."];
+      if (config["release-type"] !== "node") {
+        errors.push('release-please-config.json: "release-type" must be "node"');
+      }
+      if (config["include-v-in-tag"] !== true || config["include-component-in-tag"] !== false) {
+        errors.push("release-please-config.json: tags must use the canonical vX.Y.Z format");
+      }
+      const evalUpdater = rootPackage?.["extra-files"]?.some((entry) =>
+        entry?.type === "json"
+        && entry?.path === "skills/brand-agency/evals/evals.json"
+        && entry?.jsonpath === "$.version"
+      );
+      if (!evalUpdater) {
+        errors.push("release-please-config.json: missing eval-version synchronization");
+      }
+    } catch (error) {
+      errors.push(`release-please-config.json: invalid JSON (${error.message})`);
+    }
+  }
+
+  const workflowsDir = join(rootDir, ".github", "workflows");
+  if (existsSync(workflowsDir)) {
+    for (const path of walkFiles(workflowsDir)) {
+      if (![".yml", ".yaml"].includes(extname(path).toLowerCase())) continue;
+      const content = readUtf8(path, relative(rootDir, path));
+      const actionPattern = /^\s*uses:\s*([^./\s][^@\s]*)@([^\s#]+)/gm;
+      let match;
+      while ((match = actionPattern.exec(content)) !== null) {
+        if (!/^[a-f0-9]{40}$/.test(match[2])) {
+          errors.push(`${relative(rootDir, path)}: action "${match[1]}" must be pinned to a full commit SHA`);
+        }
+      }
+    }
+  }
+}
+
 if (!existsSync(skillsDir) || !statSync(skillsDir).isDirectory()) {
   errors.push('Expected a "skills/" directory at repository root');
 } else {
@@ -344,6 +399,8 @@ if (!existsSync(gitignorePath)) {
     errors.push('.gitignore: missing canonical generated-output patterns "/branding/" and "/branding-*/"');
   }
 }
+
+checkReleaseAutomation();
 
 if (errors.length > 0) {
   console.error(`Validation failed with ${errors.length} problem(s):\n`);

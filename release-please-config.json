@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "node",
+  "include-v-in-tag": true,
+  "include-component-in-tag": false,
+  "bootstrap-sha": "fcec2a7c3c0c042ea39768a2fa2b0ab624aff574",
+  "packages": {
+    ".": {
+      "package-name": "brand-agency-skill",
+      "changelog-path": "CHANGELOG.md",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": "skills/brand-agency/evals/evals.json",
+          "jsonpath": "$.version"
+        }
+      ]
+    }
+  }
+}
