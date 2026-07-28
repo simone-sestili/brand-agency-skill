@@ -6,7 +6,7 @@ This repository holds a single Agent Skill: [`skills/brand-agency`](skills/brand
 
 1. Run the structural validator: `npm run validate`. It checks that `SKILL.md` has the required frontmatter and that every file it references (`references/...`, `assets/...`) actually exists.
 2. If you change the workflow itself (phases, teams, quality bars), update `references/methodology.md` and `evals/evals.json` together — the eval prompts and rubric should keep matching the process described in the skill.
-3. If you add a new companion skill under `references/skills/`, also add it to the tiered table in `SKILL.md` (Step 1) so agents know it exists and why it matters.
+3. If a useful companion skill exists (in [marketingskills](https://github.com/coreyhaines31/marketingskills) or elsewhere), add it to the tiered table in `SKILL.md` (Step 1) so agents know it exists and how to install it — don't vendor a copy of it into this repo.
 
 ## Where things live
 
@@ -18,7 +18,7 @@ This repository holds a single Agent Skill: [`skills/brand-agency`](skills/brand
 | How a research team is briefed | `skills/brand-agency/references/team-prompts.md` |
 | The cross-team debate rules | `skills/brand-agency/references/debate-protocol.md` |
 | The structure of a final deliverable | `skills/brand-agency/references/document-templates.md` |
-| A bundled fallback companion skill | `skills/brand-agency/references/skills/*.md` |
+| The tiered companion-skills list (install commands, not copies) | `skills/brand-agency/SKILL.md` (Step 1) |
 | Test prompts and pass/fail criteria | `skills/brand-agency/evals/evals.json` |
 
 ## Style

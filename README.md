@@ -44,23 +44,31 @@ skills/brand-agency/
 │   ├── team-prompts.md               # briefing template for each research team
 │   ├── debate-protocol.md            # exchange/voting rules for Phase 2
 │   ├── document-templates.md         # exact structure of each final deliverable
-│   ├── beast-mode-ultra.md           # subagent operating directives
-│   └── skills/                       # 18 bundled companion skills (fallbacks, see below)
+│   └── beast-mode-ultra.md           # subagent operating directives
 ├── assets/
 │   └── brand-questionnaire-template.md
 └── evals/
     └── evals.json                    # 5 scenarios + weighted scoring rubric
 ```
 
-### Companion skills, with graceful degradation
+### Companion skills, installed on demand
 
-The workflow leans on more focused skills for individual deliverables (paid ads, CRO, launch strategy, pricing…). It checks for them as standalone installs first and, if missing, **falls back to bundled copies under `references/skills/`** rather than failing or producing shallower output — so the skill works standalone but improves automatically alongside a richer skill ecosystem.
+The workflow leans on more focused skills for individual deliverables (paid ads, CRO, launch strategy, pricing…). Rather than vendoring copies of them, it checks whether they're installed and, if not, tells the user how to add them — so the skill works standalone but improves automatically alongside a richer skill ecosystem, without ever shipping stale duplicates.
 
 | Tier | Skills |
 |---|---|
 | Critical | `product-marketing-context`, `launch-strategy`, `paid-ads`, `social-content`, `ad-creative`, `content-strategy` |
 | Important | `page-cro`, `onboarding-cro`, `signup-flow-cro`, `pricing-strategy`, `referral-program` |
 | Useful | `lead-magnets`, `free-tool-strategy`, `paywall-upgrade-cro`, `popup-cro`, `marketing-psychology` |
+
+All of the above come from [marketingskills](https://github.com/coreyhaines31/marketingskills) by [Corey Haines](https://corey.co) — an independent, MIT-licensed skill collection, not affiliated with this project. Install the ones you need the same way you installed this skill:
+
+```bash
+npx skills add coreyhaines31/marketingskills --skill paid-ads content-strategy page-cro
+# or the whole collection as a Claude Code plugin:
+/plugin marketplace add coreyhaines31/marketingskills
+/plugin install marketing-skills
+```
 
 ### Built-in evals
 
@@ -91,7 +99,7 @@ The skill triggers on requests for a *brand identity*, *visual identity*, *brand
 - **Disk over context window.** Every research report, the full debate transcript, and every final document is a file, not a chat turn — the process scales to a 10-team, multi-week-equivalent workload without ever needing all of it in memory at once.
 - **Debate before synthesis.** Contradictions between specialists (which *will* happen — a color team and a strategy team won't always agree) are resolved through recorded argument and vote, not silently overwritten by whichever team ran last.
 - **Explicit quality gates, not vibes.** Word-count minimums, a mandatory "10 Strategic Insights" section per report, and a "does every decision cite its debate vote" checklist in `methodology.md` turn "make it good" into something checkable.
-- **Degrade gracefully, don't fail.** Missing a companion skill doesn't stop the process — bundled fallbacks keep quality acceptable while nudging the user toward installing the specialist version.
+- **Degrade gracefully, don't fail.** Missing a companion skill doesn't stop the process — it just narrows that section to general knowledge while nudging the user toward the one-line install command for the specialist skill.
 - **Tested like software, not just prompted.** The eval suite exists specifically to catch regressions like "skipped the interview" or "only wrote 2 of 10 research reports" before they ship.
 
 ## Contributing
