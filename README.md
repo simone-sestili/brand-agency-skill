@@ -4,6 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Validate](https://github.com/simone-sestili/brand-agency-skill/actions/workflows/validate.yml/badge.svg)](https://github.com/simone-sestili/brand-agency-skill/actions/workflows/validate.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/simone-sestili/brand-agency-skill)](https://github.com/simone-sestili/brand-agency-skill/releases)
 [![Agent Skill](https://img.shields.io/badge/spec-SKILL.md-6e56cf.svg)](skills/brand-agency/SKILL.md)
 
 > [!WARNING]
@@ -146,6 +147,36 @@ npm run validate
 ```
 
 The validator checks skill structure, referenced files, eval JSON, canonical paths, forbidden platform-specific dependencies, non-English residue markers, mojibake, and common sensitive-data patterns.
+
+## Versioning and releases
+
+`package.json` is the repository's machine-readable project manifest. This repository does not publish an npm library: `"private": true` prevents accidental npm publication. The file instead provides:
+
+- the canonical release version;
+- the Node.js compatibility range;
+- stable validation commands for local use and CI;
+- repository metadata consumed by release automation.
+
+The release system uses [Release Please](release-please-config.json), Semantic Versioning, and Conventional Commits:
+
+| Merged commit | Version effect |
+|---|---|
+| `fix: correct output-path validation` | Patch |
+| `feat: add a new generalized workstream capability` | Minor |
+| `feat!: change the public skill contract` or `BREAKING CHANGE:` | Major |
+| `docs:`, `test:`, `ci:`, `chore:` | No release by themselves |
+
+The automated flow is:
+
+1. CI validates every pull request and push on Node.js 22 and 24.
+2. After releasable commits reach `main`, Release Please creates or updates a release pull request.
+3. That pull request synchronizes `package.json`, `.release-please-manifest.json`, the eval version, and `CHANGELOG.md`.
+4. Merging the release pull request creates the matching `vX.Y.Z` Git tag and GitHub Release.
+5. The release workflow verifies tag/version equality and attaches a reproducible `brand-agency-X.Y.Z.tar.gz` archive plus its SHA-256 checksum.
+
+Do not manually edit release versions during the normal flow. To request an explicit version, use a Conventional Commit with a `Release-As: X.Y.Z` footer.
+
+Repository administrators must enable **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to create and approve pull requests**. The workflow works with `GITHUB_TOKEN`; configuring a `RELEASE_PLEASE_TOKEN` from a GitHub App or appropriately scoped fine-grained token also allows workflows to run on release pull requests created by the automation.
 
 ## Contributing
 

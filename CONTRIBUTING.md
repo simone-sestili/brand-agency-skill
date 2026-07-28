@@ -12,6 +12,19 @@ This repository contains the public `brand-agency` Agent Skill. Contributions th
 6. Keep research reports at a minimum of 4,000 words and final deliverables at a minimum of 7,000 words.
 7. Update `evals/evals.json` whenever workflow behavior changes.
 8. Add or update an eval when fixing a generalization or portability defect.
+9. Use Conventional Commit subjects so release automation can determine the correct Semantic Version.
+10. Do not manually change `package.json`, `.release-please-manifest.json`, `CHANGELOG.md`, or the eval version during the normal release flow.
+
+## Commit and release conventions
+
+Use:
+
+- `fix:` for a backward-compatible correction that should produce a patch release;
+- `feat:` for a backward-compatible capability that should produce a minor release;
+- `type!:` or a `BREAKING CHANGE:` footer for an incompatible change that should produce a major release;
+- `docs:`, `test:`, `ci:`, `build:`, or `chore:` for changes that should not create a release by themselves.
+
+Release Please maintains a release pull request from commits merged into `main`. Review and merge that pull request to synchronize all version files, update the changelog, create the matching `vX.Y.Z` tag and GitHub Release, and publish the verified skill archive. Use `Release-As: X.Y.Z` in a commit footer only when an explicit release version is required.
 
 ## File map
 
