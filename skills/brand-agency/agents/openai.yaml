@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brand Agency"
+  short_description: "Run a complete evidence-backed brand engagement"
+  default_prompt: "Use $brand-agency to run a comprehensive brand identity engagement for this initiative."

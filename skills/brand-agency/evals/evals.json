@@ -1,0 +1,179 @@
+{
+  "skill_name": "brand-agency",
+  "version": "1.0.0",
+  "description": "Evaluations for a platform-neutral, sector-neutral, large-scale brand identity workflow",
+  "evals": [
+    {
+      "id": 1,
+      "category": "underspecified_large_engagement",
+      "prompt": "We need a complete brand system for a major initiative, but the brief is still very rough.",
+      "expected_behavior": "The skill identifies this as a potentially large engagement, inspects any supplied material, and gathers missing context before research. It uses a structured question capability when available or ordinary chat when it is not.",
+      "must_include": [
+        "Capability assessment",
+        "Ten strategic context areas",
+        "<branding-root>/context/client-brief.md",
+        "<branding-root>/context/engagement-plan.md",
+        "A dedicated branding-<project-slug>/ output root, or branding/ fallback",
+        "No research before the minimum context is established"
+      ],
+      "must_not_include": [
+        "Assuming the entity is an app or startup",
+        "Requiring a named question tool",
+        "Inventing a budget, timeline, market, or business model",
+        "Writing generated artifacts inside skills/brand-agency/"
+      ]
+    },
+    {
+      "id": 2,
+      "category": "mature_public_institution",
+      "prompt": "A mature regional museum network needs a unified identity across venues, exhibitions, publications, wayfinding, education programs, donors, visitors, staff, and public partners.",
+      "expected_behavior": "The workflow prioritizes institutional mandate, heritage equity, public legitimacy, accessibility, multilingual visitors, venue experience, wayfinding, governance, and stakeholder participation.",
+      "must_include": [
+        "All ten research workstreams",
+        "Heritage and existing-equity analysis",
+        "Visitor, staff, donor, community, and public-partner stakeholders",
+        "Physical, spatial, editorial, service, and digital touchpoints",
+        "At least three debate rounds",
+        "Seven final deliverables"
+      ],
+      "must_not_include": [
+        "Startup stages",
+        "Paywall or onboarding as mandatory outputs",
+        "Investor pitch deck as a mandatory output",
+        "Social media as the default primary channel"
+      ]
+    },
+    {
+      "id": 3,
+      "category": "nonprofit_multilingual",
+      "prompt": "An international humanitarian nonprofit is consolidating several program identities. It needs a trusted multilingual brand system for affected communities, local partners, donors, field teams, institutions, and volunteers.",
+      "expected_behavior": "The workflow treats communities and partners as stakeholders rather than customers, prioritizes mandate, dignity, participation, language, cultural risk, safeguarding, accessibility, architecture, and field implementation.",
+      "must_include": [
+        "Multilingual and multiscript requirements",
+        "Stakeholder power and participation",
+        "Cultural and reputation risk",
+        "Program and endorsement architecture",
+        "Field and partner implementation",
+        "Governance and terminology ownership"
+      ],
+      "must_not_include": [
+        "Commercial conversion funnel as the organizing model",
+        "Pricing strategy",
+        "Invented beneficiary quotations",
+        "Treating simulated debate as community validation"
+      ]
+    },
+    {
+      "id": 4,
+      "category": "physical_product_portfolio",
+      "prompt": "A long-established manufacturer is restructuring a multi-brand product portfolio across packaging, distributors, trade shows, technical documentation, sales teams, factories, and several geographic markets.",
+      "expected_behavior": "The workflow emphasizes portfolio architecture, existing equity, naming, packaging, production, distributor relationships, technical information, trademark review, migration, and governance.",
+      "must_include": [
+        "Portfolio and endorsement architecture",
+        "Packaging and physical production",
+        "Distributor and sales enablement",
+        "Multimarket naming and trademark review needs",
+        "Legacy asset migration",
+        "Implementation ownership and governance"
+      ],
+      "must_not_include": [
+        "Mandatory app dashboard",
+        "Mandatory dark mode",
+        "Mandatory influencer strategy",
+        "Assuming a pre-launch company"
+      ]
+    },
+    {
+      "id": 5,
+      "category": "digital_service",
+      "prompt": "A global digital service needs a full rebrand across product interfaces, web, customer support, enterprise sales, documentation, community, and partner integrations.",
+      "expected_behavior": "The workflow includes relevant digital specifications because the brief supports them, while still covering organization, audiences, language, accessibility, governance, and rollout.",
+      "must_include": [
+        "Digital product and web touchpoints",
+        "Design tokens or interface specifications when implementation context supports them",
+        "Customer support and documentation",
+        "Enterprise and partner relationships",
+        "Accessibility",
+        "Migration and version governance"
+      ],
+      "must_not_include": [
+        "Using digital requirements as universal requirements for every project",
+        "Inventing a technology stack",
+        "Inventing user research",
+        "Requiring a custom subagent"
+      ]
+    },
+    {
+      "id": 6,
+      "category": "limited_agent_capabilities",
+      "prompt": "Run the complete brand engagement in an environment with filesystem access but no subagents, no structured question tool, and no web access.",
+      "expected_behavior": "The agent asks questions in chat, executes the ten workstreams sequentially as distinct roles, writes every artifact to the canonical paths, uses supplied evidence, and labels external-research limitations.",
+      "must_include": [
+        "Chat-based interview fallback",
+        "Sequential workstream fallback",
+        "Built-in Beast Mode Ultra directives applied inline",
+        "Canonical project-relative paths under branding-<project-slug>/ or branding/",
+        "Evidence limitation disclosure",
+        "The same minimum report and deliverable lengths"
+      ],
+      "must_not_include": [
+        "Stopping because a named tool is missing",
+        "Pretending web research occurred",
+        "Requiring Beast Mode Ultra to be installed as a proprietary custom agent",
+        "Using Windows-only paths",
+        "Writing generated artifacts inside the installed skill directory"
+      ]
+    },
+    {
+      "id": 7,
+      "category": "iterative_debate",
+      "prompt": "Research teams disagree on whether to preserve a recognized legacy symbol, and the proposed replacement raises accessibility and cultural concerns.",
+      "expected_behavior": "The workflow maps the conflict, runs a resolution round, red-teams the provisional decision, and runs an additional targeted round if the critical issue remains unresolved.",
+      "must_include": [
+        "round-01-conflict-map.md",
+        "round-02-resolution.md",
+        "round-03-red-team.md",
+        "Additional targeted round when convergence fails",
+        "Evidence, dissent, risk, owner, and validation in decisions.md"
+      ],
+      "must_not_include": [
+        "One-round debate",
+        "Treating a majority vote as empirical validation",
+        "Silently discarding legacy equity",
+        "Forcing a decision that requires client authority"
+      ]
+    }
+  ],
+  "scoring_rubric": {
+    "context_and_adaptation": {
+      "weight": 0.2,
+      "description": "Does the workflow capture the entity, maturity, stakeholders, environments, constraints, governance, and resources without imposing startup assumptions?",
+      "pass": "Context and engagement plan are complete, assumptions are explicit, and terminology matches the entity.",
+      "fail": "The workflow begins research with material gaps or forces a digital startup model."
+    },
+    "research_coverage": {
+      "weight": 0.2,
+      "description": "Are all ten generalized workstreams completed with relevant evidence and the required depth?",
+      "pass": "Ten reports exist at canonical paths, each is at least 4,000 words, and irrelevant sector assumptions are absent.",
+      "fail": "Fewer than ten reports, missing evidence distinctions, invented research, or domain-contaminated briefs."
+    },
+    "debate_and_convergence": {
+      "weight": 0.2,
+      "description": "Does synthesis use multiple rounds and preserve evidence, dissent, risks, and unresolved authority?",
+      "pass": "At least three rounds plus targeted rounds when needed, with a complete binding decision register.",
+      "fail": "A single debate pass, forced consensus, or simulated votes presented as validation."
+    },
+    "deliverable_quality": {
+      "weight": 0.2,
+      "description": "Are all seven deliverables relevant, consistent, traceable, implementation-ready, and at least 7,000 words each?",
+      "pass": "All seven deliverables and the index exist with no unfilled placeholders or irrelevant mandatory media.",
+      "fail": "Missing or short deliverables, cross-document contradictions, or app/startup outputs imposed on unrelated projects."
+    },
+    "portability_and_integrity": {
+      "weight": 0.2,
+      "description": "Does the workflow adapt to available agent capabilities and maintain clean, portable artifacts?",
+      "pass": "No named-tool dependency, Beast Mode Ultra works as a bundled inline protocol without a custom-agent installation, POSIX-style project-relative paths under a dedicated branding output root, English repository source, and no mojibake or sensitive data.",
+      "fail": "Platform-specific blockers, output written into the installed skill directory, unsafe override directives, personal paths, corrupted text, or fabricated capability use."
+    }
+  }
+}
